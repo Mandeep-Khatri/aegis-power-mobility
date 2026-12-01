@@ -31,4 +31,8 @@ dist/
 *.egg-info/
 
 # Log files
-*.log
+*.log*.save
+__pycache__/
+
+*.save
+__pycache__/
