@@ -32,3 +32,9 @@ dist/
 
 # Log files
 *.log
+
+# Backup files
+*.save
+
+# Python cache
+__pycache__/

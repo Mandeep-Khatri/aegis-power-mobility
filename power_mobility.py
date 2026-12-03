@@ -28,15 +28,15 @@ Covers all Team 4 responsibilities across Sprints 0–6 & Operation IRON HAWK:
 
 import argparse
 import asyncio
-from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
 import json
 import math
 import uuid
+from dataclasses import asdict, dataclass, field
+from datetime import UTC, datetime
 
 
 def utc_now_iso() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 @dataclass
@@ -585,8 +585,7 @@ class Team4TCPGateway:
         }
 
     async def send_line(self, writer: asyncio.StreamWriter, payload: dict) -> None:
-        raw = (json.dumps(payload, separators=(",", ":")) + "
-").encode("utf-8")
+        raw = (json.dumps(payload, separators=(",", ":")) + "\n").encode("utf-8")
         writer.write(raw)
         await writer.drain()
 
