@@ -38,3 +38,9 @@ dist/
 
 # Python cache
 __pycache__/
+# Dashboard temporary files
+*.backup
+*.save
+__pycache__/
+*.pyc
+.venv/
