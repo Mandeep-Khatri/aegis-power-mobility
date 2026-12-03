@@ -59,39 +59,39 @@ The subsystem integrates with the broader five-team AEGIS architecture and provi
 
 ---
 
+
 ## System Architecture
 
-The Power & Mobility subsystem operates as part of the integrated AEGIS simulation architecture.
+The Power & Mobility subsystem operates within the integrated
+five-team AEGIS software simulation architecture.
 
-```text
-              Project AEGIS
-                    |
-     +--------------+--------------+
-     |              |              |
-   Team 1         Team 2         Team 3
-   Mission       Navigation    Communication
-     |              |              |
-     +--------------+--------------+
-                    |
-          Team 4: Power & Mobility
-                    |
-       +------------+------------+
-       |            |            |
-    Battery      Drivetrain   Diagnostics
-    System        System      and Safety
-       |            |            |
-       +------------+------------+
-                    |
-            Extended Telemetry API
-                    |
-            Streamlit Dashboard
-                    |
-             Live Visualization
+```mermaid
+flowchart TD
+    A[Project AEGIS]
+
+    A --- T1[Team 1 - Mission Management]
+    A --- T2[Team 2 - Navigation]
+    A --- T3[Team 3 - Communications]
+    A --- T4[Team 4 - Power and Mobility]
+    A --- T5[Team 5 - Payload Management]
+
+    T4 --> B[Battery Management]
+    T4 --> M[Motor and Drivetrain]
+    T4 --> S[Safety and Diagnostics]
+
+    B --> API[Extended Telemetry API]
+    M --> API
+    S --> API
+
+    API --> UI[Local Streamlit Dashboard]
+
+    DEMO[Render Demonstration API]
+    DEMO -->|Authenticated HTTPS| CLOUD[Streamlit Cloud Dashboard]
 ```
 
-Team 5 provides payload management and interlock information within the integrated simulation.
-
-The monitoring dashboard consumes telemetry from the integrated simulation. The embedded simulation console provides the existing simulation controls separately from the monitoring interface.
+The local dashboard receives telemetry from the integrated
+simulation. The cloud dashboard currently uses synthetic
+demonstration telemetry through an authenticated API.
 
 ## Technology Stack
 
