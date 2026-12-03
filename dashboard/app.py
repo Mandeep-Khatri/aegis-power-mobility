@@ -3,7 +3,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
-from telemetry import get_live_telemetry
+from telemetry import get_live_telemetry, API_BASE_URL
 from vehicle_animation import render_vehicle
 
 st.set_page_config(page_title='AEGIS | Power & Mobility', page_icon='A', layout='wide')
@@ -52,7 +52,9 @@ def chart(df, column, color, title):
 def monitor():
     data = get_live_telemetry()
     if data is None:
-        st.error('Telemetry unavailable. Check the extended integrated API on port 8090.')
+        st.error(
+            "Telemetry unavailable. Check the AEGIS simulation connection."
+        )
         return
     try:
         speed = float(data['actual_speed_mps'])
@@ -102,11 +104,17 @@ def monitor():
             "AEGIS integrated five-team software simulation"
         )
 
-        components.iframe(
-            "http://127.0.0.1:8090/",
-            height=1100,
-            scrolling=True
-        )
+        if API_BASE_URL == "http://127.0.0.1:8090":
+            components.iframe(
+                API_BASE_URL,
+                height=1100,
+                scrolling=True
+            )
+        else:
+            st.info(
+                "The operator console is available in the local simulation. "
+                "Cloud mode supports read-only telemetry monitoring."
+            )
     elif page == 'Power':
         metric_row([('Bus voltage',f'{data["bus_voltage_v"]:.2f} V'),('Bus current',f'{data["bus_current_a"]:.2f} A'),('Remaining energy',f'{data["batt_kwh_remaining"]:.3f} kWh'),('Power draw',f'{power:.0f} W')])
         st.subheader('Auxiliary distribution')
